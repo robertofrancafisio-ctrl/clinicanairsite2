@@ -240,6 +240,23 @@ footer {
 }
 /* === FIM DO AJUSTE === */
 
+
+/* === NOVO SOBRE MIM === */
+#sobre { background: radial-gradient(ellipse at top left,#820b15,#410004 75%); color:#fffaf0; padding:110px 6%; min-height: auto; overflow:hidden; box-sizing:border-box; scroll-margin-top:92px; }
+#sobre::before,#sobre::after { content:""; position:absolute; width:65%; height:180px; border:3px solid #d4af37; border-radius:50%; pointer-events:none; opacity:.8; }
+#sobre::before { top:-150px; left:-12%; } #sobre::after { bottom:-150px; right:-12%; }
+#sobre .sobre-layout { display:grid; grid-template-columns:minmax(0, .85fr) minmax(0,1.15fr); align-items:center; gap:clamp(28px,5vw,70px); max-width:1250px; width:100%; position:relative; z-index:1; text-align:left; }
+#sobre .sobre-foto { width:100%; max-width:100%; margin:0; border:2px solid #fff4dc; border-radius:24px; box-sizing:border-box; }
+#sobre .sobre-rotulo { font-size:13px; letter-spacing:5px; color:#f4d98b; font-weight:700; }
+#sobre h2 { background:none; color:#fffaf0; padding:0; text-align:left; text-transform:none; font-size:clamp(36px,5vw,66px); line-height:1.12; margin:18px 0 26px; }
+#sobre h2 em { color:#f4d98b; display:block; }
+#sobre p { background:none; box-shadow:none; color:#fffaf0; padding:0; margin:0 0 16px; text-align:left; font-size:17px; line-height:1.75; }
+#sobre .sobre-destaques { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin-top:30px; gap:12px; }
+#sobre .sobre-destaque { text-align:center; font-size:15px; line-height:1.4; padding:0 8px; }
+#sobre .sobre-destaque + .sobre-destaque { border-left:1px solid #d4af37; }
+#sobre .sobre-destaque svg { display:block; width:38px; height:38px; margin:0 auto 10px; color:#f4d98b; }
+@media(max-width:768px) { #sobre { padding:55px 22px; scroll-margin-top:0; } #sobre .sobre-layout { grid-template-columns:1fr; } #sobre .sobre-foto { max-width:440px; justify-self:center; } #sobre p { font-size:16px; } #sobre .sobre-destaque { font-size:12px; padding:0 3px; } }
+
 </style>
 </head>
 <body>
@@ -331,11 +348,23 @@ function currentSlide(n) {
 }
 </script>
 
-<section id="sobre" style="background-image: url('sobre.jpg');">
-  <h2>SOBRE MIM</h2>
-  <p>Na Clínica Nair França, transformar vidas é nossa missão. Com mais de 35 anos de experiência, oferecemos um caminho único para o emagrecimento natural, saudável e duradouro — sem atalhos, mas com resultados reais. Nossa filosofia une técnica avançada, cuidado atento e atenção personalizada, criando um método exclusivo e seguro que promove redução de medidas e bem-estar a cada sessão semanal.</p>
-  <p>Reconhecida pela excelência, Nair França já foi destaque em entrevistas com o renomado Colunista João Aberto, participou de reportagens na Rede Globo Nordeste e em emissoras de rádio, compartilhando sua visão transformadora. Seu trabalho pioneiro conquistou o Prêmio Qualidade Brasil, entregue no ATL Hall, no Rio de Janeiro, pela técnica inovadora de redução de tecidos flácidos.</p>
-  <p>Aqui, não é apenas sobre emagrecer — é sobre mudar sua relação com seu corpo, resgatar sua confiança e conquistar uma nova qualidade de vida. Descubra como é possível transformar seu corpo e sua história com segurança, cuidado e resultados comprovados.</p>
+<section id="sobre">
+  <div class="sobre-layout">
+    <img class="sobre-foto" src="nair-franca.png" alt="Nair França em sua clínica" loading="lazy">
+    <div class="sobre-texto">
+      <div class="sobre-rotulo">SOBRE MIM</div>
+      <h2>Muito prazer,<em>Nair França.</em></h2>
+      <p>Há mais de 35 anos, dedico minha carreira à estética corporal e ao emagrecimento natural, em Recife.</p>
+      <p>Desenvolvi um método exclusivo que combina técnica, cuidado e atenção personalizada, com foco na redução de medidas e no bem-estar, priorizando o conforto durante cada sessão.</p>
+      <p>Ao longo da minha trajetória, tive meu trabalho divulgado pela Rede Globo Nordeste, por emissoras de rádio e pelo renomado colunista João Aberto. Também conquistei o Prêmio Qualidade Brasil, entregue no ATL Hall, no Rio de Janeiro, pela minha técnica de redução de tecidos flácidos.</p>
+      <p>Acredito que cuidar do corpo vai além da estética: é também resgatar a confiança, a autoestima e a qualidade de vida.</p>
+      <div class="sobre-destaques">
+        <div class="sobre-destaque"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"> <rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>+ de 35 anos<br>de experiência</div>
+        <div class="sobre-destaque"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8 14-3 8 7-4 7 4-3-8"/></svg>Prêmio<br>Qualidade Brasil</div>
+        <div class="sobre-destaque"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21C3 18 2 10 3 6c5 0 8 3 9 7 1-4 4-7 9-7 1 4 0 12-9 15Z M12 13c-4-5-2-9 0-11 2 2 4 6 0 11"/></svg>Método exclusivo<br>e natural</div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section id="resultados" style="background-color: #ffffff;">
@@ -398,5 +427,7 @@ function currentSlide(n) {
   <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram">
 </a>
 
+</body>
+</html>
 </body>
 </html>
