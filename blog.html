@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -5,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Blog da Clínica Nair França</title>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet" />
+
   <style>
     body {
       font-family: 'Open Sans', sans-serif;
@@ -56,6 +58,7 @@
       box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
       overflow: hidden;
       transition: transform 0.25s ease, box-shadow 0.25s ease;
+      height: 100%;
     }
 
     .blog-card:hover {
@@ -103,8 +106,30 @@
       padding: 25px 10px;
       font-size: 0.9rem;
     }
+
+    /* ADAPTAÇÃO PARA CELULARES */
+    @media (max-width: 600px) {
+      .blog-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        padding: 30px 15px 50px;
+      }
+
+      header {
+        padding: 40px 15px;
+      }
+
+      header h1 {
+        font-size: 1.7rem;
+      }
+
+      .blog-card img {
+        height: 200px;
+      }
+    }
   </style>
 </head>
+
 <body>
 
   <header>
@@ -114,17 +139,19 @@
 
   <section class="blog-grid">
 
-	  <a href="posts/sem-dor.html" class="blog-link">
+    <!-- ARTIGO 1 -->
+    <a href="posts/sem-dor.html" class="blog-link">
       <article class="blog-card">
         <img src="imagens/sem-dor.jpg" alt="Sem Dor">
         <div class="blog-content">
           <div class="blog-date">4 de dezembro, 2026</div>
           <h3>Resultados reais e sem dor</h3>
-          <p>A experiência de quem transformou o corpo com o Método Nair França há mais de 30 anos sem dor </p>
+          <p>A experiência de quem transformou o corpo com o Método Nair França há mais de 30 anos sem dor.</p>
         </div>
       </article>
     </a>
-	  
+
+    <!-- ARTIGO 2 -->
     <a href="posts/toalha-quente.html" class="blog-link">
       <article class="blog-card">
         <img src="imagens/massagens-homem.jpg" alt="Terapia com toalha quente">
@@ -136,6 +163,7 @@
       </article>
     </a>
 
+    <!-- ARTIGO 3 -->
     <a href="posts/doin.html" class="blog-link">
       <article class="blog-card">
         <img src="imagens/do-in.jpg" alt="Massagem Do-In">
@@ -147,6 +175,7 @@
       </article>
     </a>
 
+    <!-- ARTIGO 4 -->
     <a href="posts/shiatsu-idosos.html" class="blog-link">
       <article class="blog-card">
         <img src="imagens/shiatsu-idosos.jpg" alt="Shiatsu em idosos">
@@ -154,6 +183,18 @@
           <div class="blog-date">1 de dezembro, 2026</div>
           <h3>O Poder da Palavra Durante o Cuidado Estético</h3>
           <p>Descubra como a conversa entre esteticista e paciente durante a massagem pode potencializar o emagrecimento, reduzir a ansiedade e transformar o cuidado estético em um momento de autoconhecimento. 💆‍♀️✨</p>
+        </div>
+      </article>
+    </a>
+
+    <!-- NOVO ARTIGO -->
+    <a href="posts/reducao-de-medidas-sem-dor.html" class="blog-link">
+      <article class="blog-card">
+        <img src="imagens/reducao-sem-dor.jpg" alt="Tratamento estético para redução de medidas sem dor">
+        <div class="blog-content">
+          <div class="blog-date">5 de setembro, 2026</div>
+          <h3>Redução de medidas: o tratamento estético precisa causar dor?</h3>
+          <p>Conheça a abordagem da Clínica Nair França, que combina calor e movimentos manuais específicos, priorizando a redução de medidas, o conforto e o bem-estar corporal.</p>
         </div>
       </article>
     </a>
@@ -166,3 +207,4 @@
 
 </body>
 </html>
+
