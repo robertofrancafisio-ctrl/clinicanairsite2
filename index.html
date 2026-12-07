@@ -286,6 +286,33 @@ footer {
 #contato .contato-dados a { color:#800008; font-weight:700; overflow-wrap:anywhere; }
 @media(max-width:850px) { #contato { padding:65px 22px 85px; scroll-margin-top:0; } #contato .contato-grid { grid-template-columns:1fr; gap:25px; } #contato .contato-acoes { border-left:0; border-top:1px solid #d9b978; padding:25px 0 0; } #contato .contato-item { grid-template-columns:36px 1fr; gap:12px; } #contato .contato-item svg { width:32px; height:32px; } }
 
+
+/* === NOVA HOME === */
+#home {box-sizing:border-box; min-height:calc(100vh - 92px); padding:65px 6%; background:radial-gradient(ellipse at 85% 35%,#a51820,#650008 65%,#430006); color:#fffaf0; overflow:hidden; position:relative; text-align:left; scroll-margin-top:92px;}
+#home::before,#home::after {content:'';position:absolute;pointer-events:none;width:85%;height:140px;border:3px solid #d4af37;border-radius:50%;}
+#home::before {top:-120px;left:-20%;} #home::after {bottom:-115px;right:-15%;}
+#home .home-layout {position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);align-items:center;width:100%;max-width:1250px;margin:auto;}
+#home .home-label {color:#f4d98b;letter-spacing:3px;font-size:13px;text-transform:uppercase;}
+#home h2 {background:none;color:#fffaf0;text-transform:none;text-align:left;font-size:clamp(36px,4.5vw,66px);line-height:1.12;padding:0;margin:16px 0 24px;display:block;}
+#home h2 em {display:block;color:#f4d98b;font-weight:400;}
+#home p {background:none;color:#fffaf0;text-align:left;padding:0;margin:0 0 24px;font-size:19px;line-height:1.6;}
+#home .home-benefits {display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0;text-align:center;font-size:15px;}
+#home .home-benefits div+div {border-left:1px solid #d4af37;padding-left:10px;}
+#home .home-benefits svg {display:block;width:34px;height:34px;margin:0 auto 10px;stroke:#f4d98b;fill:none;stroke-width:1.6;}
+#home .home-cta {display:inline-block;background:linear-gradient(120deg,#ffe7a0,#d4a13e);color:#650008;padding:16px 25px;border-radius:40px;text-decoration:none;font-weight:bold;box-shadow:0 5px 18px #0003;}
+#home .home-gallery {min-width:0;text-align:center;}
+#home .home-frame {position:relative;border:2px solid #e6c66e;border-radius:24px;overflow:hidden;background:#fff8ef;box-shadow:0 15px 40px #0005;}
+#home .home-slide {display:none;aspect-ratio:1/1;}
+#home .home-slide.is-active {display:block;}
+#home .home-slide img {display:block;width:100%;max-width:100%;height:100%;object-fit:contain;margin:0;border-radius:0;box-shadow:none;}
+#home .home-arrow {position:absolute;top:50%;transform:translateY(-50%);border:1px solid #e6c66e;background:#650008e8;color:white;border-radius:50%;width:40px;height:40px;font-size:24px;cursor:pointer;}
+#home .home-prev {left:10px;} #home .home-next {right:10px;}
+#home .home-controls {display:flex;justify-content:center;align-items:center;gap:10px;margin-top:15px;}
+#home .home-dot {width:12px;height:12px;padding:0;border:1px solid #f4d98b;border-radius:50%;background:transparent;cursor:pointer;}
+#home .home-dot.is-active {background:#f4d98b;}
+#home .home-pause {background:transparent;color:#fffaf0;border:1px solid #d4af37;border-radius:20px;padding:5px 10px;cursor:pointer;}
+@media(max-width:768px){#home {min-height:auto;height:auto;padding:42px 20px;scroll-margin-top:0;} #home .home-layout {grid-template-columns:1fr;} #home .home-copy,#home h2,#home p {text-align:center;} #home .home-benefits {font-size:13px;} #home .home-gallery {width:100%;max-width:500px;margin:auto;}}
+
 </style>
 </head>
 <body>
@@ -333,48 +360,48 @@ document.querySelectorAll("#navMenu a").forEach(link => {
 <!-- RESTO DO CÓDIGO (seções, slides, etc.) -->
 
 <!-- CARROSSEL -->
-<section id="home" style="position: relative; max-width: 100%; overflow: hidden;">
-  <div class="slideshow-container" style="position: relative;">
-    <div class="mySlides fade">
-      <img src="slide1.png" style="width:100%">
+<section id="home">
+  <div class="home-layout">
+    <div class="home-copy">
+      <div class="home-label">Clínica Nair França • Mais de 35 anos de experiência</div>
+      <h2>Sua transformação <em>começa aqui.</em></h2>
+      <p>Emagrecimento natural, atendimento personalizado e foco no seu bem-estar.</p>
+      <div class="home-benefits">
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="2"/><path d="M6 7v5m4-5v3m4-3v5m4-5v3"/></svg>Redução de medidas</div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C4 20 2 15 2 10c5 0 9 3 10 11Zm0 0c8-1 10-6 10-11-5 0-9 3-10 11Zm0-5C8 12 8 7 12 3c4 4 4 9 0 13Z"/></svg>Conforto durante o tratamento</div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3.5 12.5a5.5 5.5 0 0 1 8.5-7 5.5 5.5 0 0 1 8.5 7Z"/></svg>Bem-estar e autoestima</div>
+      </div>
+      <a class="home-cta" href="https://wa.me/5581996628745" target="_blank" rel="noopener">Agende sua avaliação gratuita ›</a>
     </div>
-    <div class="mySlides fade">
-      <img src="slide2.png" style="width:100%">
-    </div>
-    <div class="mySlides fade">
-      <img src="slide3.png" style="width:100%">
-    </div>
-    <div class="dots-container">
-      <span class="dot" onclick="currentSlide(1)"></span>
-      <span class="dot" onclick="currentSlide(2)"></span>
-      <span class="dot" onclick="currentSlide(3)"></span>
+    <div class="home-gallery" aria-label="Carrossel de imagens da clínica">
+      <div class="home-frame">
+        <div class="home-slide is-active"><img src="slide1.png" alt="Imagem 1 da clínica"></div>
+        <div class="home-slide"><img src="slide2.png" alt="Imagem 2 da clínica"></div>
+        <div class="home-slide"><img src="slide3.png" alt="Imagem 3 da clínica"></div>
+        <div class="home-slide"><img src="slide4.png" alt="Imagem 4 da clínica"></div>
+        <div class="home-slide"><img src="slide5.png" alt="Imagem 5 da clínica"></div>
+        <button type="button" class="home-arrow home-prev" aria-label="Imagem anterior">‹</button>
+        <button type="button" class="home-arrow home-next" aria-label="Próxima imagem">›</button>
+      </div>
+      <div class="home-controls"></div>
     </div>
   </div>
 </section>
-
 <script>
-let slideIndex = 0;
-showSlides();
-function showSlides() {
-  let i;
-  let slides = document.getElementsByClassName("mySlides");
-  let dots = document.getElementsByClassName("dot");
-  for (i = 0; i < slides.length; i++) {
-    slides[i].style.display = "none";  
-  }
-  slideIndex++;
-  if (slideIndex > slides.length) {slideIndex = 1}    
-  slides[slideIndex-1].style.display = "block";  
-  for (i = 0; i < dots.length; i++) {
-    dots[i].className = dots[i].className.replace(" active-dot", "");
-  }
-  dots[slideIndex-1].className += " active-dot";
-  setTimeout(showSlides, 4000);
-}
-function currentSlide(n) {
-  slideIndex = n - 1;
-  showSlides();
-}
+(() => {
+ const home=document.getElementById('home');
+ const slides=[...home.querySelectorAll('.home-slide')];
+ const controls=home.querySelector('.home-controls');
+ let index=0,timer,paused=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const dots=slides.map((slide,i)=>{const b=document.createElement('button');b.type='button';b.className='home-dot';b.setAttribute('aria-label','Imagem '+(i+1));b.onclick=()=>{show(i);restart();};controls.append(b);return b;});
+ const pause=document.createElement('button');pause.type='button';pause.className='home-pause';controls.append(pause);
+ function show(i){index=(i+slides.length)%slides.length;slides.forEach((s,j)=>s.classList.toggle('is-active',j===index));dots.forEach((d,j)=>{d.classList.toggle('is-active',j===index);d.setAttribute('aria-pressed',String(j===index));});}
+ function restart(){clearInterval(timer);pause.textContent=paused?'Reproduzir':'Pausar';if(!paused)timer=setInterval(()=>show(index+1),4000);}
+ pause.onclick=()=>{paused=!paused;restart();};
+ home.querySelector('.home-prev').onclick=()=>{show(index-1);restart();};
+ home.querySelector('.home-next').onclick=()=>{show(index+1);restart();};
+ show(0);restart();
+})();
 </script>
 
 <section id="sobre">
