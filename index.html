@@ -258,6 +258,34 @@ footer {
 #sobre .sobre-destaque svg { display:block; width:38px; height:38px; margin:0 auto 10px; color:#f4d98b; }
 @media(max-width:768px) { #sobre { padding:55px 22px; scroll-margin-top:0; } #sobre .sobre-layout { grid-template-columns:1fr; } #sobre .sobre-foto { max-width:440px; justify-self:center; } #sobre p { font-size:16px; } #sobre .sobre-destaque { font-size:12px; padding:0 3px; } }
 
+
+/* === NOVO CONTATO === */
+#contato { background: radial-gradient(ellipse at center,#fffdf8,#f5e9dc); color:#382322; padding:90px 6% 110px; min-height:auto; box-sizing:border-box; overflow:hidden; scroll-margin-top:92px; }
+#contato::before,#contato::after { content:""; position:absolute; pointer-events:none; background:linear-gradient(110deg,#410004,#a0000b); border:4px solid #d4af37; border-radius:50%; width:140%; height:180px; }
+#contato::before { top:-155px; left:-70%; transform:rotate(-9deg); }
+#contato::after { bottom:-155px; right:-20%; transform:rotate(-5deg); }
+#contato .contato-inner { width:100%; max-width:1200px; position:relative; z-index:1; }
+#contato h2 { background:none; color:#800008; font-size:clamp(32px,5vw,52px); padding:0; margin:0 0 18px; letter-spacing:3px; }
+#contato p { background:none; padding:0; margin:0; border-radius:0; font-size:17px; line-height:1.65; text-align:left; }
+#contato .contato-intro { text-align:center; font-style:italic; font-size:clamp(19px,2.4vw,27px); max-width:850px; margin:0 auto 42px; }
+#contato .contato-grid { display:grid; grid-template-columns:1.1fr 1fr; gap:45px; text-align:left; align-items:center; }
+#contato .contato-item { display:grid; grid-template-columns:48px 1fr; gap:20px; padding:18px 0; }
+#contato .contato-item + .contato-item { border-top:1px solid #d9b978; }
+#contato .contato-item svg { width:42px; height:42px; color:#800008; margin-top:5px; }
+#contato .contato-item h3 { color:#800008; font-size:24px; margin:0 0 5px; }
+#contato .contato-item div { border-left:2px solid #b88b37; padding-left:18px; }
+#contato .contato-acoes { border-left:1px solid #d9b978; padding-left:40px; display:flex; flex-direction:column; gap:20px; }
+#contato .contato-btn { display:flex; align-items:center; gap:14px; padding:18px 22px; border-radius:50px; color:white; text-decoration:none; font-size:clamp(16px,2vw,23px); font-weight:700; box-shadow:0 5px 12px #0002; transition:transform .2s; }
+#contato .contato-btn:hover { transform:translateY(-3px); }
+#contato .contato-btn:focus-visible { outline:3px solid #a77a22; outline-offset:4px; }
+#contato .contato-btn img { width:34px; height:34px; margin:0; border-radius:0; box-shadow:none; object-fit:contain; }
+#contato .contato-btn span:last-child { margin-left:auto; }
+#contato .contato-wa { background:linear-gradient(120deg,#128c45,#075326); }
+#contato .contato-ig { background:linear-gradient(120deg,#c13b22,#b80d69,#65086d); }
+#contato .contato-dados { border-top:1px solid #d9b978; padding-top:20px; }
+#contato .contato-dados a { color:#800008; font-weight:700; overflow-wrap:anywhere; }
+@media(max-width:850px) { #contato { padding:65px 22px 85px; scroll-margin-top:0; } #contato .contato-grid { grid-template-columns:1fr; gap:25px; } #contato .contato-acoes { border-left:0; border-top:1px solid #d9b978; padding:25px 0 0; } #contato .contato-item { grid-template-columns:36px 1fr; gap:12px; } #contato .contato-item svg { width:32px; height:32px; } }
+
 </style>
 </head>
 <body>
@@ -407,13 +435,23 @@ function currentSlide(n) {
   </div>
 </section>
 
-<section id="contato" style="background-image: url('contato.jpg');">
-  <h2>CONTATO</h2>
-  <p>Entre em contato conosco para agendar sua avaliação e iniciar seu processo de transformação. Importante lembrar que os resultados mostrados aqui foram permitidos para divulgação em redes sociais e sites da clínica. 
-<p>Há muitos outros resultados que só podem ser mostrados presencialmente na clínica durante a avaliação ou tratamento. Ou seja, se você quer saber de outros resultados milagrosos, apenas conseguirá marcando uma avaliação.</p>
-  <p>A avaliação é gratuita, mas é necessário marcar o dia por meio do Whatsapp ou Instagram.</p>
-  <p>Instagram: @clinicanairfranca</p>
-  <p>Whatsapp: (81) 99662-8745</p>
+<section id="contato">
+  <div class="contato-inner">
+    <h2>Contato</h2>
+    <p class="contato-intro">Entre em contato conosco para agendar sua avaliação e iniciar seu processo de transformação.</p>
+    <div class="contato-grid">
+      <div class="contato-info">
+        <div class="contato-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 6-6 4 4 3-3 5 5"/></svg><div><h3>Resultados reais</h3><p>As imagens de resultados publicadas no site e nas redes sociais foram autorizadas pelas pacientes.</p></div></div>
+        <div class="contato-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="3"/><path d="M2 21v-3a7 7 0 0 1 14 0v3zM17 4a3 3 0 0 1 0 6m2 4a5 5 0 0 1 3 5v2"/></svg><div><h3>Conheça nosso trabalho</h3><p>Outros resultados podem ser apresentados presencialmente na clínica, durante a avaliação ou o tratamento.</p></div></div>
+        <div class="contato-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6m10-6v6M3 10h18m-13 5 3 3 5-5"/></svg><div><h3>Avaliação gratuita</h3><p>Agende seu horário pelo WhatsApp ou Instagram e conheça nossa abordagem personalizada.</p></div></div>
+      </div>
+      <div class="contato-acoes">
+        <a class="contato-btn contato-wa" href="https://wa.me/5581996628745" target="_blank" rel="noopener noreferrer"><img src="whatsapp-logo.png" alt=""><span>Agende pelo WhatsApp</span><span aria-hidden="true">›</span></a>
+        <a class="contato-btn contato-ig" href="https://instagram.com/clinicanairfranca" target="_blank" rel="noopener noreferrer"><img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt=""><span>Fale pelo Instagram</span><span aria-hidden="true">›</span></a>
+        <div class="contato-dados"><p>Instagram: <a href="https://instagram.com/clinicanairfranca">@clinicanairfranca</a></p><p>WhatsApp: <a href="https://wa.me/5581996628745">(81) 99662-8745</a></p></div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <footer>
@@ -428,7 +466,5 @@ function currentSlide(n) {
   <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram">
 </a>
 
-</body>
-</html>
 </body>
 </html>
